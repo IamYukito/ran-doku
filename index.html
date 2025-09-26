@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ran読</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>ran読</h1>
+        <p class="subtitle">未知の分野との出会いを、ここから。</p>
+        <hr>
+
+        <div id="step1-start" class="step">
+            <h3>ようこそran読へ！</h3>
+            <p>ボタンを押して、あなたの知らない世界への扉を開きましょう。</p>
+            <button id="start-button" class="btn btn-success">分類ガチャを引く</button>
+        </div>
+
+        <div id="step2-major" class="step" style="display: none;">
+            <h2 id="major-category-display"></h2>
+            <p>この分野に、あなたの知らない本が眠っています。</p>
+            <div class="button-group">
+                <button id="redraw-major-button" class="btn btn-warning">↶ 大分類を引き直す</button>
+                <button id="show-minor-button" class="btn btn-info">→ 続けて小分類を表示</button>
+            </div>
+        </div>
+
+        <div id="step3-minor" class="step" style="display: none;">
+             <h3>おめでとうございます！</h3>
+             <p>あなたの新しいテーマはこちらです。</p>
+             <div class="result-box">
+                 <h2 id="minor-category-code"></h2>
+                 <h1 id="minor-category-name"></h1>
+             </div>
+             <p>このテーマの本を、どうやって探しますか？</p>
+             <button id="go-to-library-button" class="btn btn-primary">A. 図書館の棚で、宝探しをする</button>
+             <button id="search-ebook-button" class="btn btn-primary">B. 電子書籍で、すぐに探す</button>
+        </div>
+
+        <div id="step4a-library" class="step" style="display: none;">
+            <h3>図書館で宝探し！</h3>
+            <p>以下の図書館で、指定された分類番号の棚を探してみましょう。</p>
+            <div class="info-box">
+                <h4>東北大学 附属図書館 工学分館</h4>
+                <p><b>住所:</b> 〒980-8579 宮城県仙台市青葉区荒巻字青葉6-6-04</p>
+                <p><b>ウェブサイト:</b> <a href="https://www.library.tohoku.ac.jp/engineering/" target="_blank">https://www.library.tohoku.ac.jp/engineering/</a></p>
+            </div>
+            <p class="note">読み終えたら、下のボタンを押して記録しましょう！</p>
+            <button class="btn btn-success mark-as-read-button">✅ この分類を「読んだ！」と記録する</button>
+            <button class="btn btn-secondary restart-button">もう一度ガチャを引く</button>
+        </div>
+
+        <div id="step4b-ebook" class="step" style="display: none;">
+            <h3>電子書籍で、いますぐ探す！</h3>
+            <p id="ebook-search-text"></p>
+            <a id="ebook-link" href="#" target="_blank" class="btn btn-special"></a>
+            <p class="note">読み終えたら、下のボタンを押して記録しましょう！</p>
+            <button class="btn btn-success mark-as-read-button">✅ この分類を「読んだ！」と記録する</button>
+            <button class="btn btn-secondary restart-button">もう一度ガチャを引く</button>
+        </div>
+        
+        <div id="step5-graph" class="step" style="display: none;">
+            <h3>素晴らしい！また一つ世界が広がりましたね。</h3>
+            <p id="progress-text" style="font-size: 1.2em;"></p>
+            <div class="chart-container">
+                <canvas id="progress-chart"></canvas>
+            </div>
+            <button class="btn btn-success restart-button">もう一度ガチャを引く</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
